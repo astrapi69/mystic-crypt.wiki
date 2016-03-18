@@ -1,0 +1,25 @@
+
+In this section we see how to secure passwords with the PasswordEncryptor.
+
+Why encrypting passwords? 
+
+In a secure app you have to encrypt the passwords of your users. So no one can see them in plain text. 
+
+Not even the admin of your app should see the passwords so a secure way is to hash the passwords.
+The hash algorithms are one way encryption what means there is no way to decrypt a hash algorithm.
+´
+
+
+			import de.alpharogroup.crypto.pw.PasswordEncryptor;
+			...
+			PasswordEncryptor passwordService = PasswordEncryptor.getInstance();
+			String salt = passwordService.getRandomSalt(8);
+            String hashedPassword;
+            try {
+                hashedPassword = passwordService.hashAndHexPassword(
+                		password, salt);
+            } catch ( NoSuchAlgorithmException | InvalidKeyException 
+			| UnsupportedEncodingException | NoSuchPaddingException 
+			| IllegalBlockSizeException | BadPaddingException e ) {
+                throw new IllegalArgumentException(e);
+            }
