@@ -6,8 +6,11 @@ Why encrypting passwords?
 In a secure app you have to encrypt the passwords of your users. So no one can see them in plain text. 
 
 Not even the admin of your app should see the passwords so a secure way is to hash the passwords.
-The hash algorithms are one way encryption what means there is no way to decrypt a hash algorithm.
-´
+The hash algorithms are one way encryption what means there is no way to decrypt a hashed password.
+
+You can do this easily with the PasswordEncryptor as the following code shows:
+
+
 
 
 			import de.alpharogroup.crypto.pw.PasswordEncryptor;
