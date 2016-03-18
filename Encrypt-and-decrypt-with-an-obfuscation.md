@@ -23,9 +23,9 @@ To do that we need a custom map that defines our mapping.
 We now give this custom map to a KeyRule object that we use in a Obfuscator.
 ´
 
-		 final SimpleKeyRule charreplaceRule = new SimpleKeyRule(charmap);
-		 String toObfuscatedString = "917632854";
-		 Obfuscatable obfuscator = new Obfuscator(charreplaceRule, toObfuscatedString);
+final SimpleKeyRule charreplaceRule = new SimpleKeyRule(charmap);
+String toObfuscatedString = "917632854";
+Obfuscatable obfuscator = new Obfuscator(charreplaceRule, toObfuscatedString);
 
 Now we can obfuscate the given string '917632854' and the given custom map with calling the obfuscate() method:
 ´
