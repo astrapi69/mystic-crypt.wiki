@@ -30,7 +30,6 @@ We now give this custom map to a KeyRule object that we use in a Obfuscator.
 Now we can obfuscate the given string '917632854' and the given custom map with calling the obfuscate() method:
 ´
 
-		 actual = obfuscator.obfuscate();
+		 String actual = obfuscator.obfuscate();
 		 String expected = "KIUeFiEhZHWiAo";
 		 AssertJUnit.assertEquals(expected, actual);
-
