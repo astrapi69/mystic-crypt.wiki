@@ -33,3 +33,7 @@ Now we can obfuscate the given string '917632854' and the given custom map with 
 		 String actual = obfuscator.obfuscate();
 		 String expected = "KIUeFiEhZHWiAo";
 		 AssertJUnit.assertEquals(expected, actual);
+
+All character you will not define in this custom map will stay the same so if you give the obfuscator an empty map the given text will stay the same as before.
+
+This is a pretty decent encryption scheme. 
