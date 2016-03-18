@@ -33,3 +33,8 @@ You can do this easily with the PasswordEncryptor as the following code shows:
 			| IllegalBlockSizeException | BadPaddingException e ) {
                 throw new IllegalArgumentException(e);
             }
+
+
+## Common pitfall with salt
+
+Do not use the same salt for hashing the passwords.
