@@ -8,6 +8,13 @@ In a secure app you have to encrypt the passwords of your users. So no one can s
 Not even the admin of your app should see the passwords so a secure way is to hash the passwords.
 The hash algorithms are one way encryption what means there is no way to decrypt a hashed password.
 
+
+There are still ways to crack a hashed password but this takes a lot of time.
+
+These ways are the dictionary, brute-force, lookup-tables, reverse-lookup-tables and rainbow-tables attacks.
+
+The PasswordEncryptor uses also a salt to make it more difficult to crack a hashed password.
+
 You can do this easily with the PasswordEncryptor as the following code shows:
 
 
