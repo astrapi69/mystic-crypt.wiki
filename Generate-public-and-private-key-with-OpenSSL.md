@@ -14,6 +14,7 @@ The above command creates the 'keypair.pem' file in the current directory.
 To convert it into the required (PKCS#8, DER) format:
 ```shell
 :~$ openssl pkcs8 -topk8 -in keypair.pem -outform DER -out private.der -nocrypt
+writing RSA key
 ```
 This creates the file 'private.der' what represents the private key.
 
