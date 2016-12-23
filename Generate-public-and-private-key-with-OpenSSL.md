@@ -3,8 +3,9 @@ Here is a small description how to generate the public and private key with Open
 ```shell
 :~$ openssl genrsa -out keypair.pem 2048
 Generating RSA private key, 2048 bit long modulus
-...................................................................................................+++
-...................+++
+.................................................
+.................................................
+....................+++
 e is 65537 (0x10001)
 ```
 The above command creates the 'keypair.pem' file in the current directory.
