@@ -27,3 +27,12 @@ This creates the file 'public.der' what represents the public key.
 The generated files are used in the project mystic-core in the unit tests.
 
 # Generate the pem files
+
+```shell
+:~$ openssl rsa -pubout -in keypair.pem -out public.pem
+```
+
+
+```shell
+:~$ 
+```
