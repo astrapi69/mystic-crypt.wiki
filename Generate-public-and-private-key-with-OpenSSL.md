@@ -16,24 +16,22 @@ To convert it into the required (PKCS#8, DER) format:
 :~$ openssl pkcs8 -topk8 -in keypair.pem -outform DER -out private.der -nocrypt
 writing RSA key
 ```
-This creates the file 'private.der' what represents the private key.
+This creates the file 'private.der' what represents the private key in der format.
 
 
 The next step is to generate the pendant public key from the private key:
 ```shell
 :~$ openssl rsa -in keypair.pem -outform DER -pubout -out public.der
 ```
-This creates the file 'public.der' what represents the public key.
+This creates the file 'public.der' what represents the public key in der format.
 
 The generated files are used in the project mystic-core in the unit tests.
 
 # Generate the pem files
 
+To generate from the above private key file a public key file in pem format you have to run this command:
 ```shell
 :~$ openssl rsa -pubout -in keypair.pem -out public.pem
 ```
+This creates the file 'public.pem' what represents the public key in pem format.
 
-
-```shell
-:~$ 
-```
