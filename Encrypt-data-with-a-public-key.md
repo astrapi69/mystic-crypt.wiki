@@ -21,13 +21,13 @@ This sets the public key and the algorithm that is needed for initialize the cip
 
 With the crypt model we can instantiate a PublicKeyEncryptor object:
 ```
-	final PublicKeyEncryptor encryptor = new PublicKeyEncryptor(encryptModel);
+final PublicKeyEncryptor encryptor = new PublicKeyEncryptor(encryptModel);
 ```
 
 The final step is to call the encrypt method with the data that shell be encrypted:
 ```
-	final String test = "Lorem ipsum dolor sit amet, consetetur sadipscing elitr";
-	final byte[] testBytes = test.getBytes("UTF-8");
+final String test = "Lorem ipsum dolor sit amet, consetetur sadipscing elitr";
+final byte[] testBytes = test.getBytes("UTF-8");
 
-	byte[] encrypted = encryptor.encrypt(testBytes);
+byte[] encrypted = encryptor.encrypt(testBytes);
 ```
