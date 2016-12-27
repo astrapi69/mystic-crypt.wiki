@@ -12,7 +12,8 @@ Now we have the public key as a java object that we can use in the crypt model:
 final CryptModel<Cipher, PublicKey> encryptModel = 
 CryptModel.<Cipher, PublicKey>builder()
 	.key(publicKey)
-	.algorithm(KeyPairWithModeAndPaddingAlgorithm.RSA_ECB_OAEPWithSHA256AndMGF1Padding)
+	.algorithm(KeyPairWithModeAndPaddingAlgorithm.
+               RSA_ECB_OAEPWithSHA256AndMGF1Padding)
 	.build();
 ```
 
