@@ -9,10 +9,10 @@ A scenario with the public key is a sign in where the server sends the public ke
 
 Now we have the public key as a java object that we can use in the crypt model:
 ```
-	final CryptModel<Cipher, PublicKey> encryptModel = CryptModel.<Cipher, PublicKey> builder()
-		.key(publicKey)
-		.algorithm(KeyPairWithModeAndPaddingAlgorithm.RSA_ECB_OAEPWithSHA256AndMGF1Padding)
-		.build();
+final CryptModel<Cipher, PublicKey> encryptModel = CryptModel.<Cipher, PublicKey>builder()
+	.key(publicKey)
+	.algorithm(KeyPairWithModeAndPaddingAlgorithm.RSA_ECB_OAEPWithSHA256AndMGF1Padding)
+	.build();
 ```
 
 This sets the public key and the algorithm that is needed for initialize the cipher object for encryption.
