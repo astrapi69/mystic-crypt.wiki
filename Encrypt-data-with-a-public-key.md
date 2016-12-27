@@ -5,7 +5,7 @@ For encrypt data with a public key that was generated as shown [here](https://gi
 	final File publickeyPemFile = new File(keyPemDir, "public.pem");	
 	final PublicKey publicKey = KeyExtensions.readPemPublicKey(publickeyPemFile);
 ```
-A scenario with the public key is a sign in where the server sends the public key from the username and sends the public key as second step to encode the password from the user so the response will be encoded and not readable to any attacker. 
+A scenario with the public key is a sign in where the server sends the public key from the username and sends the public key as second step to encode the password from the user so the response will be encoded and not readable to any attacker. An example to do this with javascript is shown [here](http://www.jcryption.org/#examples)
 
 Now we have the public key as a java object that we can use in the crypt model:
 ```
