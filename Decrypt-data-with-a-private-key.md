@@ -28,3 +28,4 @@ For display it in a String object you can put the result in a String object and 
 String decryptedString = new String(decrypted, "UTF-8");
 System.out.println(decryptedString);
 ```
+In the scenario with the password we have now to compare if they are equal and grand access or deny access if the password is not equal.
