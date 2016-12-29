@@ -4,3 +4,4 @@ final File keyPemDir = new File("pem");
 final File privatekeyPemFile = new File(keyPemDir, "private.pem");
 final PrivateKey privateKey = KeyExtensions.readPemPrivateKey(privatekeyPemFile);
 ```
+We take the scenario of a signin where the password is encrypted before with the public key and is send to the server. The encrypted(encoded) byte array what we get from the client we have now to decrypt with the private key. Therefore we build a crypt model with all needed data.
