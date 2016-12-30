@@ -39,6 +39,12 @@ This creates the file 'public.pem' what represents the public key in pem format.
 
 Of course you can generate the public and private key with java as shown in the following snippet:
 ```java
+
+import de.alpharogroup.crypto.algorithm.KeyPairGeneratorAlgorithm;
+import de.alpharogroup.crypto.factories.KeyPairFactory;
+
+...
+
 KeyPair keyPair = KeyPairFactory.newKeyPair(KeyPairGeneratorAlgorithm.RSA, 2048);
 
 PrivateKey privateKey = keyPair.getPrivate();
