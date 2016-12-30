@@ -35,3 +35,13 @@ To generate from the above private key file a public key file in pem format you 
 ```
 This creates the file 'public.pem' what represents the public key in pem format.
 
+# Generate public and private key with java
+
+Of course you can generate the public and private key with java as shown in the following snippet:
+```java
+KeyPair keyPair = KeyPairFactory.newKeyPair(KeyPairGeneratorAlgorithm.RSA, 2048);
+
+PrivateKey privateKey = keyPair.getPrivate();
+
+PublicKey publicKey = keyPair.getPublic();
+```
