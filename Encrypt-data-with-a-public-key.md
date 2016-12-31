@@ -33,4 +33,4 @@ byte[] encrypted = encryptor.encrypt(testBytes);
 ```
 In the scenario with the signin you can now send the encrypted data to the server where the server have the private key and can decrypted.
 
-How to decrypt the data with the private key you can find out [here]()
+How to decrypt the data with the private key you can find out [here](https://github.com/astrapi69/mystic-crypt/wiki/Decrypt-data-with-a-private-key)
