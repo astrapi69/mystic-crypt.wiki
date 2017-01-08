@@ -5,7 +5,7 @@ final File keyPemDir = new File("pem");
 final File publickeyPemFile = new File(keyPemDir, "public.pem");	
 final PublicKey publicKey = KeyExtensions.readPemPublicKey(publickeyPemFile);
 ```
-A scenario with the public key is a sign in where the server sends the public key from the username and sends the public key as second step to encode the password from the user so the response will be encoded and not readable to any attacker. An example to do this with javascript is shown [here](http://www.jcryption.org/#examples).
+A scenario with the public key is a sign in where the server sends the public key from the username and sends the public key as second step to encode the password from the user so the response will be encoded and not readable to any attacker. An example to do this with javascript is shown [here](http://www.jcryption.org/#examples). A full description of the sign in scenario with server to client and back is [here](https://github.com/astrapi69/mystic-crypt/wiki/Scenario-sign-in-with-public-key)
 
 Another javascript library that supports encrypting and decrypting with public and private keys is [here](https://github.com/travist/jsencrypt)
 
