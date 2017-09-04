@@ -1,1 +1,1 @@
-foo
+[Home](https://github.com/astrapi69/mystic-crypt/wiki)
