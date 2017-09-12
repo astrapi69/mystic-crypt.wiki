@@ -38,3 +38,7 @@ You can do this easily with the PasswordEncryptor as the following code shows:
 ## Common pitfall with salt
 
 Do not use the same salt for hashing the passwords.
+
+## useful method for create password
+
+[diceware](https://www.rempe.us/diceware/#diceware)
