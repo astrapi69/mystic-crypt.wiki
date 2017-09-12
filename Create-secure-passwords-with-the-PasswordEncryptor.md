@@ -43,3 +43,4 @@ Do not use the same salt for hashing the passwords.
 
 [diceware](https://www.rempe.us/diceware/#diceware)
 [dicewarefaq](http://world.std.com/~reinhold/dicewarefaq.html#calculatingentropy)
+[check your password](https://howsecureismypassword.net/)
