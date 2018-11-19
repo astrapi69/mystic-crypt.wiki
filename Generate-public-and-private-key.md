@@ -53,3 +53,7 @@ PrivateKey privateKey = keyPair.getPrivate();
 
 PublicKey publicKey = keyPair.getPublic();
 ```
+
+# Useful gui-tools
+
+* [keystore-explorer](https://github.com/kaikramer/keystore-explorer) KeyStore Explorer is a free GUI replacement for the Java command-line utilities keytool and jarsigner. 
