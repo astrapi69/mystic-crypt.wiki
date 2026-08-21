@@ -42,8 +42,8 @@ This creates the file 'public.pem' what represents the public key in pem format.
 Of course you can generate the public and private key with java as shown in the following snippet:
 ```java
 
-import de.alpharogroup.crypto.algorithm.KeyPairGeneratorAlgorithm;
-import de.alpharogroup.crypto.factories.KeyPairFactory;
+import io.github.astrapi69.crypt.api.algorithm.key.KeyPairGeneratorAlgorithm;
+import io.github.astrapi69.crypt.data.factory.KeyPairFactory;
 
 ...
 
@@ -53,6 +53,11 @@ PrivateKey privateKey = keyPair.getPrivate();
 
 PublicKey publicKey = keyPair.getPublic();
 ```
+
+The same factory also generates key pairs for the JDK-native modern algorithms this library uses
+elsewhere - Ed25519 (signatures) and X25519 (key agreement) - via `KeyPairGeneratorAlgorithm.Ed25519`
+/`.X25519`; see `Ed25519Signer`/`Ed25519Verifier` and `X25519KeyExchange` in package
+`io.github.astrapi69.mystic.crypt.key` for ready-made wrappers around them.
 
 # Useful gui-tools
 

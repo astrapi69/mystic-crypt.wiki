@@ -1,39 +1,36 @@
-In this section we describe how to encrypt a message with the classes and interfaces that mystic-crypt library provides. 
+In this section we describe how to encrypt a message with the classes and interfaces that mystic-crypt library provides.
 
-There are many forms of encrypting a message, one of them is to obfuscate it.
+There are many forms of encrypting a message, one of them is to obfuscate it: substituting each
+character for another one, character by character, using a mapping you control. This is not
+cryptographically strong (it's a classic substitution cipher, entirely fine to break by frequency
+analysis) - use it for lightweight obfuscation, not for protecting real secrets. For that, see
+[Create secure passwords with the PasswordEncryptor](https://github.com/astrapi69/mystic-crypt/wiki/Create-secure-passwords-with-the-PasswordEncryptor)
+or the AES-GCM/ChaCha20-Poly1305 encryptors instead.
 
-Here's an example:
-917632854
+To obfuscate, we need a rule map that says which character replaces which:
 
-To do that we need a custom map that defines our mapping.
-´
+```java
+import com.google.common.collect.BiMap;
+import com.google.common.collect.HashBiMap;
+import io.github.astrapi69.mystic.crypt.obfuscation.simple.SimpleObfuscatorExtensions;
 
-		 final Map<String, String> charmap = new HashMap<>();
+BiMap<Character, Character> rules = HashBiMap.create();
+rules.put('a', 'x');
+rules.put('b', 'y');
+rules.put('c', 'z');
 
-		 charmap.put("1", "I");
-		 charmap.put("2", "Z");
-		 charmap.put("3", "Eh");
-		 charmap.put("4", "Ao");
-		 charmap.put("5", "Wi");
-		 charmap.put("6", "Fi");
-		 charmap.put("7", "Ue");
-		 charmap.put("8", "H");
-		 charmap.put("9", "K");
+String toObfuscate = "abc";
+String obfuscated = SimpleObfuscatorExtensions.obfuscateBiMap(rules, toObfuscate);
+// obfuscated == "xyz"
 
-We now give this custom map to a KeyRule object that we use in a Obfuscator.
-´
+String original = SimpleObfuscatorExtensions.disentangleBiMap(rules, obfuscated);
+// original == "abc"
+```
 
-	 final SimpleKeyRule charreplaceRule = new SimpleKeyRule(charmap);
-	 String toObfuscatedString = "917632854";
-	 Obfuscatable obfuscator = new Obfuscator(charreplaceRule, toObfuscatedString);
+Any character you don't define in the rule map stays unchanged, so an empty map leaves the given
+text as-is.
 
-Now we can obfuscate the given string '917632854' and the given custom map with calling the obfuscate() method:
-´
-
-		 String actual = obfuscator.obfuscate();
-		 String expected = "KIUeFiEhZHWiAo";
-		 AssertJUnit.assertEquals(expected, actual);
-
-All character you will not define in this custom map will stay the same so if you give the obfuscator an empty map the given text will stay the same as before.
-
-This is a pretty decent encryption scheme. 
+For a stateful, reusable obfuscator object instead of the static utility above, see
+`SimpleCharacterObfuscator` in the same package - it wraps a
+`BiMap<Character, ObfuscationRule<Character, Character>>` (each rule pairs a replacement character
+with an operation) and exposes `obfuscate()`/`disentangle()` instance methods.
