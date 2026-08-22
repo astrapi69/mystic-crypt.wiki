@@ -13,7 +13,7 @@ Here's what's under the hood:
 | Signatures & key agreement (JDK-native) | Ed25519 signatures, X25519 key agreement | `key.Ed25519Signer`/`Verifier`, `key.X25519KeyExchange` |
 | Post-quantum (NIST FIPS 203/204/205) | ML-KEM, ML-DSA, SLH-DSA, and a hybrid X25519+ML-KEM combiner | `key.MlKemKeyExchange`, `key.MlDsaSigner`/`Verifier`, `key.SlhDsaSigner`/`Verifier`, `key.HybridKemKeyExchange` |
 | Password hashing | Argon2id (recommended), PBKDF2, bcrypt, scrypt | `PasswordEncryptor`, `sha.BcryptHasher`, `sha.ScryptHasher` |
-| Symmetric & hashing | ChaCha20-Poly1305, BLAKE2b/BLAKE2s (incl. keyed/MAC mode), key-committing AEAD | `MysticSymmetricAlgorithm`, `sha.Blake2bHasher`/`Blake2sHasher`, `aead.KeyCommittingAeadEncryptor` |
+| Symmetric & hashing | ChaCha20-Poly1305, SHA-3 (224/256/384/512), BLAKE2b/BLAKE2s (incl. keyed/MAC mode), key-committing AEAD | `MysticSymmetricAlgorithm`, `sha.Sha3Hasher`, `sha.Blake2bHasher`/`Blake2sHasher`, `aead.KeyCommittingAeadEncryptor` |
 | Secret sharing & protocols | Shamir's Secret Sharing, Feldman VSS, J-PAKE, SRP-6a, AES Key Wrap, PKCS#11/HSM | `secret.FeldmanVSS`, `key.JpakeKeyExchange`, `srp.SRP6a*`, crypt-data's `factory.*` |
 
 A couple worth a second look:
@@ -30,9 +30,6 @@ a lot.
 **Feldman VSS** fixes something Shamir's Secret Sharing can't warn you about on its own: combine
 too few (or the wrong) shares and plain Shamir hands you back a *wrong* secret, silently. Feldman
 adds public commitments so a share can be checked against them before you ever try to reconstruct.
-
-Still in flight: bcrypt/scrypt/SRP-6a currently live on branch `check-missing-implementations-c896e`,
-not yet merged to `develop`.
 
 For the exhaustive version - every algorithm, what's deliberately *not* implemented and why, mutation
 test coverage - see [docs/CRYPTO_CAPABILITIES.md](https://github.com/astrapi69/mystic-crypt/blob/develop/docs/CRYPTO_CAPABILITIES.md)
